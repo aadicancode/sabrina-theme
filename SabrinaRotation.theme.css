@@ -1,7 +1,7 @@
 /**
  * @name Sabrina Rotation
  * @author aadicancode
- * @version 1.0.0
+ * @version 1.1.0
  * @description Sabrina Carpenter fan theme with 20 looks, 10 dark and 10 bright. Changes every 2 minutes.
  * @source https://github.com/aadicancode/sabrina-theme
  * @website https://github.com/aadicancode/sabrina-theme
@@ -432,6 +432,41 @@ rect:is([mask*="svg-mask-status-streaming)"], [mask*="svg-mask-status-streaming\
 @keyframes egg-weep { 0%, 100% { transform: none } 50% { transform: translateY(2px) scaleY(.92) } }
 @keyframes egg-spin { to { transform: rotate(360deg) } }
 @keyframes egg-twinkle { 0%, 100% { transform: none; opacity: 1 } 50% { transform: scale(.7) rotate(20deg); opacity: .5 } }
+
+/* ---------- TYPING KISSES: the three dots while someone is typing ---------- */
+@keyframes fx-kiss { 0%, 55%, 100% { opacity: .65; transform: scale(.78) rotate(-8deg) } 25% { opacity: 1; transform: translateY(-2px) scale(1.12) rotate(6deg) } }
+@keyframes fx-kiss-row { from { background-position: 150% 0 } to { background-position: -50% 0 } }
+/* under the message box and in the channel list */
+:root :not(svg):not(g) > svg[class*="dots_"] { width: 48px; height: 15px; overflow: visible; }
+:root svg[class*="dots_"] foreignObject { overflow: visible; }
+:root svg[class*="dots_"] div[class*="dot_"] { background: none; border-radius: 0; opacity: 1; scale: none; animation: none; }
+:root svg[class*="dots_"] div[class*="dot_"]::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: currentColor;   /* on profile pictures: the same white as Discord's dots */
+  mask: var(--fx-lips) center / 100% 100% no-repeat;
+  animation: fx-kiss 1.2s steps(10) infinite;
+  animation-delay: inherit;
+}
+:root svg[class*="dots_"] div[class*="dot_"]:nth-child(2)::before { animation-delay: .16s; }
+:root svg[class*="dots_"] div[class*="dot_"]:nth-child(3)::before { animation-delay: .32s; }
+:root :not(svg):not(g) > svg[class*="dots_"] div[class*="dot_"] { width: 15px !important; height: 15px !important; left: 0 !important; }
+:root :not(svg):not(g) > svg[class*="dots_"] div[class*="dot_"]:nth-child(2) { left: 16px !important; }
+:root :not(svg):not(g) > svg[class*="dots_"] div[class*="dot_"]:nth-child(3) { left: 32px !important; }
+:root :not(svg):not(g) > svg[class*="dots_"] div[class*="dot_"]::before { background: var(--fx-type); }
+/* Discord's other version of the dots, drawn with circles */
+:root :not(svg):not(g) > svg[class*="dots_"]:has(circle) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fx-type) 65%, transparent) 30%, var(--fx-type) 50%, color-mix(in srgb, var(--fx-type) 65%, transparent) 70%) 0 0 / 200% 100%;
+  mask: var(--fx-lips) 0 50% / 16px 15px repeat-x;
+  animation: fx-kiss-row 1.2s steps(12) infinite;
+}
+:root :not(svg):not(g) > svg[class*="dots_"]:has(circle) > * { visibility: hidden; }
+/* lipstick red on bright looks, lighter on dark ones */
+:root { --fx-type: color-mix(in oklch, var(--fx-lipstick) 78%, var(--sc-text)); }
+/* still while another window is in use, like Discord's own */
+:root svg[class*="paused_"] div[class*="dot_"]::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { :root svg[class*="dots_"], :root svg[class*="dots_"] div[class*="dot_"]::before { animation: none !important; } }
 
 /* ---------- FINISH ---------- */
 ::selection { background: var(--sc-kiss); color: #fff; }
